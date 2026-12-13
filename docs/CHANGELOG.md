@@ -1,3 +1,6 @@
+## [1.1.30] — 13/12/2026
+- Adiciona nova base de consumo diário de dezembro/2026, com leituras de 01/12 a 10/12 (total parcial de 58,63 kWh).
+
 ## [1.1.29] — 13/12/2026
 - Atualiza a base diária de novembro/2026 com as leituras completas de 01/11 a 30/11/2026 (total de 169,41 kWh).
 

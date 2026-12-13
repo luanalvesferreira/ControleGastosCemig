@@ -1,3 +1,6 @@
+## [1.1.31] — 13/12/2026
+- Inclui dezembro/2026 no filtro de meses, no resumo mensal e nos indicadores de seleção de todo o histórico.
+
 ## [1.1.30] — 13/12/2026
 - Adiciona nova base de consumo diário de dezembro/2026, com leituras de 01/12 a 10/12 (total parcial de 58,63 kWh).
 

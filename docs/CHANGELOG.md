@@ -1,3 +1,6 @@
+## [1.1.29] — 13/12/2026
+- Atualiza a base diária de novembro/2026 com as leituras completas de 01/11 a 30/11/2026 (total de 169,41 kWh).
+
 ## [1.1.28] — 24/11/2026
 - Ajusta o primeiro período personalizado de 20/10/2026–17/11/2026 para 21/10/2026–17/11/2026.
 

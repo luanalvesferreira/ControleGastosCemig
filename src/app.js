@@ -4,7 +4,7 @@
   const $=id=>document.getElementById(id);
   const currency=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
   const number=new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-  const monthNames={"2026-09":"Setembro 2026","2026-10":"Outubro 2026","2026-11":"Novembro 2026"};
+  const monthNames={"2026-09":"Setembro 2026","2026-10":"Outubro 2026","2026-11":"Novembro 2026","2026-12":"Dezembro 2026"};
   const readings=(window.CEMIG_BASE?.readings||[]).map(([date,kwh])=>({date,kwh:Number(kwh)}));
   let expenses=loadExpenses();
   let rate=loadRate();
@@ -25,9 +25,9 @@
   function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
   function fmtDate(s){return s.split("-").reverse().join("/")}
   function selectedMonths(){return [...document.querySelectorAll(".period-options input:checked")].map(x=>x.value)}
-  function selectedMonth(){const m=selectedMonths();return m.length===1?m[0]:m.length===3?"":m.join(",")}
-  function periodKey(){const m=selectedMonths();return m.length===3?"all":m.length?m.sort().join("|"):"none"}
-  function updatePeriodLabel(){const m=selectedMonths();$("period-summary").textContent=m.length===0?"Nenhum mês":m.length===3?"Todo o histórico":m.length===1?monthNames[m[0]]:m.length+" meses selecionados"}
+  function selectedMonth(){const m=selectedMonths();return m.length===1?m[0]:m.length===4?"":m.join(",")}
+  function periodKey(){const m=selectedMonths();return m.length===4?"all":m.length?m.sort().join("|"):"none"}
+  function updatePeriodLabel(){const m=selectedMonths();$("period-summary").textContent=m.length===0?"Nenhum mês":m.length===4?"Todo o histórico":m.length===1?monthNames[m[0]]:m.length+" meses selecionados"}
   const customRanges = {p0:{start:"2026-09-18",end:"2026-10-20",label:"18/09/2026 a 20/10/2026"},p1:{start:"2026-10-21",end:"2026-11-17",label:"21/10/2026 a 17/11/2026"},p2:{start:"2026-11-18",end:"2026-12-15",label:"18/11/2026 a 15/12/2026"}};
   function selectedRanges(){return [...document.querySelectorAll(".range-options input:checked")].map(x=>x.value)}
   function rangeKey(){const r=selectedRanges().sort();return r.length?r.join("|"):null}
@@ -65,7 +65,7 @@
   function setDateChecks(checked){$("date-checks").querySelectorAll("input").forEach(x=>{x.checked=checked&&selectedMonths().includes(x.value.slice(0,7))});updateDateLabel();render()}
   function sum(arr,fn){return arr.reduce((acc,x)=>acc+fn(x),0)}
   function renderMonthly(){
-    const months=["2026-09","2026-10","2026-11"];
+    const months=["2026-09","2026-10","2026-11","2026-12"];
     const totals=months.map(m=>({month:m,kwh:sum(periodReadings().filter(r=>r.date.startsWith(m)),r=>r.kwh)}));
     const max=Math.max(1,...totals.map(x=>x.kwh*rate));
     $("monthly-chart").innerHTML=totals.map(x=>{const cost=x.kwh*rate;return `<div class="bar-item"><div class="bar-value">${currency.format(cost)}</div><div class="bar-track"><div class="bar-fill ${selectedMonths().includes(x.month)?"selected":""}" style="height:${Math.max(3,cost/max*100)}%" title="${number.format(x.kwh)} kWh"></div></div><div class="bar-label">${monthNames[x.month].split(" ")[0]}</div></div>`}).join("");
